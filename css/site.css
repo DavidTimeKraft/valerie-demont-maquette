@@ -1,0 +1,258 @@
+/* Valérie Demont · maquette du site, direction « acrostiche FLUIDE ».
+   Règle de cette feuille : on n'écrit JAMAIS une taille ou un espacement en dur dans une page,
+   on prend un jeton ci-dessous. 5 tailles de texte, 6 espacements, 7 couleurs. */
+:root{
+  /* Couleurs, relevées dans le code de valeriedemont.ch */
+  --nuit:#040120;
+  --vert:#27E880;
+  --sarcelle:#0F807E;
+  --blanc:#FAFAF7;      /* blanc cassé, fond principal (son site est surtout blanc) */
+  --brume:#A9A6B8;
+  --encre:#26243A;
+  --filet:rgba(4,1,32,.14);
+  --filet-clair:rgba(250,250,247,.18);
+
+  /* Typographie : 5 tailles seulement (+ la lettre de l'acrostiche, élément signature) */
+  --serif:'DM Serif Display',Georgia,serif;
+  --italique:'Cormorant Garamond',Georgia,serif;
+  --texte:'Mukta Vaani',system-ui,sans-serif;
+  --t-titre:clamp(40px,4.8vw,68px);   /* h1 */
+  --t-section:clamp(30px,3.2vw,46px); /* h2 */
+  --t-bloc:26px;                      /* h3, citations, accents en italique */
+  --t-corps:19px;
+  --t-petit:15px;
+  --t-lettre:clamp(64px,11vh,132px);
+
+  /* Espacements : 6 pas */
+  --e1:8px; --e2:16px; --e3:24px; --e4:40px; --e5:64px;
+  --e-section:clamp(80px,9vw,120px);
+
+  --largeur:1200px;
+  --mesure:34em;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texte);font-weight:300;font-size:var(--t-corps);line-height:1.6;color:var(--nuit);background:var(--blanc);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sarcelle);outline-offset:4px}
+.sombre :focus-visible{outline-color:var(--vert)}
+
+/* Titres : une seule famille, trois niveaux */
+h1,h2,.h-titre,.h-section{font-family:var(--serif);font-weight:400;letter-spacing:-.005em}
+h1,.h-titre{font-size:var(--t-titre);line-height:1.02}
+h2,.h-section{font-size:var(--t-section);line-height:1.08}
+h3{font-family:var(--serif);font-weight:400;font-size:var(--t-bloc);line-height:1.2}
+em,.it{font-family:var(--italique);font-style:italic}
+p{max-width:var(--mesure)}
+.doux{color:var(--encre)}
+.sombre .doux{color:var(--brume)}
+.petit{font-size:var(--t-petit)}
+
+/* Mise en page */
+.w{max-width:var(--largeur);margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.section{padding:var(--e-section) 0}
+.sombre{background:var(--nuit);color:var(--blanc)}
+.sarcelle{background:var(--sarcelle);color:var(--blanc)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(var(--e4),6vw,96px);align-items:center}
+.duo.haut{align-items:start}
+.pile > * + *{margin-top:var(--e3)}
+.tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--e4);align-items:end;margin-bottom:var(--e5)}
+
+/* Boutons et liens : un seul style de chaque */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:var(--e2) var(--e4);background:var(--vert);color:var(--nuit);font-size:var(--t-petit);font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--nuit);color:var(--blanc)}
+.sombre .btn:hover{background:var(--blanc);color:var(--nuit)}
+.lien{text-decoration:underline;text-underline-offset:6px;min-height:44px;display:inline-flex;align-items:center}
+.sombre .lien{color:var(--vert)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--e2) var(--e3);align-items:center}
+
+/* En-tête */
+.entete{border-bottom:1px solid var(--filet);background:var(--blanc);position:sticky;top:0;z-index:10}
+.entete .w{display:flex;align-items:center;justify-content:space-between;gap:var(--e3);min-height:76px}
+.entete .logo{display:inline-flex;align-items:center;min-height:44px}
+.entete .logo img{height:28px;width:auto}
+.nav{display:flex;align-items:center;gap:var(--e4)}
+.nav ul{list-style:none;display:flex;gap:var(--e3)}
+.nav a{text-decoration:none;font-size:var(--t-petit);min-height:44px;display:inline-flex;align-items:center;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current="page"]{border-bottom-color:var(--sarcelle);color:var(--sarcelle)}
+.nav .btn{min-height:44px;padding:0 var(--e3)}
+.menu-mobile{display:none}
+
+/* Pied de page */
+.pied{background:var(--nuit);color:var(--blanc);padding:var(--e5) 0 var(--e4)}
+.pied .haut{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--e3);padding-bottom:var(--e4);border-bottom:1px solid var(--filet-clair)}
+.pied .haut img{height:26px;width:auto}
+.pied .devise{font-family:var(--italique);font-style:italic;font-size:var(--t-bloc)}
+.pied .devise span{color:var(--vert)}
+.pied .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4);padding:var(--e4) 0}
+.pied .cols p{font-family:var(--italique);font-style:italic;font-size:var(--t-bloc);color:var(--brume);margin-bottom:var(--e1)}
+.pied .cols ul{list-style:none}
+.pied .cols a{text-decoration:none;line-height:2}
+.pied .cols a:hover{color:var(--vert)}
+.pied .bas{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--e2);padding-top:var(--e3);border-top:1px solid var(--filet-clair);font-size:var(--t-petit);color:var(--brume)}
+
+/* Élément signature : l'acrostiche */
+.acrostiche{list-style:none}
+.acrostiche li{display:flex;align-items:baseline;gap:clamp(var(--e2),2vw,var(--e3));line-height:.86}
+.acrostiche .l{font-family:var(--serif);font-size:var(--t-lettre);width:1em;flex:none}
+.acrostiche .m{font-family:var(--italique);font-style:italic;font-size:var(--t-bloc);color:var(--sarcelle)}
+.acrostiche a{text-decoration:none;display:flex;align-items:baseline;gap:clamp(var(--e2),2vw,var(--e3))}
+.acrostiche a:hover .m{text-decoration:underline;text-underline-offset:6px}
+.contour{color:transparent;-webkit-text-stroke:1.5px var(--nuit)}
+.sombre .contour{-webkit-text-stroke-color:var(--vert)}
+
+/* Lignes de fiche : libellé à gauche, valeur à droite */
+.fiche{list-style:none;border-top:1px solid var(--filet)}
+.fiche li,.fiche div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--e3);padding:var(--e2) 0;border-bottom:1px solid var(--filet)}
+.fiche dt,.fiche .lib{color:var(--sarcelle)}
+.sombre .fiche,.sombre .fiche li,.sombre .fiche div{border-color:var(--filet-clair)}
+.sombre .fiche dt,.sombre .fiche .lib{color:var(--vert)}
+
+/* Chiffres comparés : fiche technique */
+.chiffres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--filet-clair)}
+.chiffres div{padding:var(--e3) var(--e3) 0 0}
+.chiffres div + div{padding-left:var(--e3);border-left:1px solid var(--filet-clair)}
+.chiffres b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--t-titre);line-height:1;color:var(--vert)}
+.chiffres span{display:block;margin-top:var(--e1);font-size:var(--t-petit);color:var(--brume);max-width:14em}
+
+/* Colonnes séparées par des filets (trois idées côte à côte) */
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--filet)}
+.trois > *{padding:var(--e4) var(--e4) 0 0}
+.trois > * + *{padding-left:var(--e4);border-left:1px solid var(--filet)}
+.sombre .trois,.sombre .trois > *{border-color:var(--filet-clair)}
+.trois h3{margin-bottom:var(--e2)}
+.trois h3 em{display:block;font-size:var(--t-bloc);color:var(--sarcelle)}
+.sombre .trois h3 em{color:var(--vert)}
+
+/* Citations */
+.citation{font-family:var(--serif);font-size:var(--t-bloc);line-height:1.3}
+.auteur{margin-top:var(--e2);font-size:var(--t-petit);color:var(--encre)}
+.sombre .auteur{color:var(--brume)}
+.auteur b{font-weight:500;color:var(--nuit)}
+.sombre .auteur b{color:var(--blanc)}
+
+/* Photos : un seul traitement, sans arrondi */
+.photo{overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.portrait{aspect-ratio:4/5}
+.photo.paysage{aspect-ratio:3/2}
+
+/* Questions dépliables */
+details{border-top:1px solid var(--filet)}
+details:last-of-type{border-bottom:1px solid var(--filet)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--e3);padding:var(--e3) 0;font-family:var(--serif);font-size:var(--t-bloc);line-height:1.25;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:20px;height:20px;transition:transform .3s}
+details[open] summary svg{transform:rotate(45deg)}
+details > p{padding-bottom:var(--e3);color:var(--encre)}
+
+/* Liste cochée */
+.coches{list-style:none;border-top:1px solid var(--filet-clair)}
+.coches li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--e2);padding:var(--e2) 0;border-bottom:1px solid var(--filet-clair)}
+.coches svg{width:20px;height:20px;margin-top:6px}
+.coches b{display:block;font-weight:500}
+.coches span{font-size:var(--t-petit);color:var(--brume)}
+
+@media (max-width:960px){
+  .nav ul,.nav .btn{display:none}
+  .menu-mobile{display:block;position:relative}
+  .menu-mobile summary{font-family:var(--texte);font-size:var(--t-petit);padding:0 var(--e2);border:1px solid var(--nuit);min-height:44px}
+  .menu-mobile[open] summary{background:var(--nuit);color:var(--blanc)}
+  .menu-mobile ul{position:absolute;right:0;top:calc(100% + var(--e1));background:var(--blanc);border:1px solid var(--filet);list-style:none;min-width:240px;padding:var(--e1) var(--e2)}
+  .menu-mobile a{display:flex;align-items:center;min-height:48px;text-decoration:none;border-bottom:1px solid var(--filet)}
+  .menu-mobile li:last-child a{border-bottom:0}
+}
+@media (max-width:860px){
+  .duo,.tete{grid-template-columns:1fr}
+  .trois{grid-template-columns:1fr}
+  .trois > *{padding:var(--e3) 0}
+  .trois > * + *{padding-left:0;border-left:0;border-top:1px solid var(--filet)}
+  .sombre .trois > * + *{border-top-color:var(--filet-clair)}
+  .chiffres{grid-template-columns:1fr 1fr}
+  .chiffres div:nth-child(3){padding-left:0;border-left:0}
+  .fiche li,.fiche div{grid-template-columns:1fr;gap:2px}
+  .pied .cols{grid-template-columns:1fr}
+  .btn{width:100%}
+  :root{--t-corps:18px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+/* ===== Éléments propres à une page (toujours sur les jetons du haut) ===== */
+
+/* Accueil */
+#table h2 em{color:var(--sarcelle)}
+.signature{width:180px;height:auto;margin-left:auto;padding-top:var(--e3);border-top:1px solid var(--nuit);box-sizing:content-box}
+.offre h3{margin-top:var(--e3)}
+
+/* Méthode : apparition unique des mots de l'acrostiche au chargement */
+.apparition .m{opacity:0;transform:translateX(-10px);animation:entre .7s cubic-bezier(.2,.7,.2,1) forwards}
+.apparition li:nth-child(1) .m{animation-delay:.2s}.apparition li:nth-child(2) .m{animation-delay:.35s}.apparition li:nth-child(3) .m{animation-delay:.5s}
+.apparition li:nth-child(4) .m{animation-delay:.65s}.apparition li:nth-child(5) .m{animation-delay:.8s}.apparition li:nth-child(6) .m{animation-delay:.95s}
+@keyframes entre{to{opacity:1;transform:none}}
+.livre{display:flex;gap:var(--e3);align-items:center}
+.livre img{width:104px;height:auto;box-shadow:0 18px 36px -20px rgba(4,1,32,.5)}
+.question{text-align:center}
+.question p{margin:0 auto var(--e3)}
+.question h2{max-width:14em;margin:0 auto}
+.chemin{display:grid;grid-template-columns:clamp(140px,22vw,280px) minmax(0,1fr);gap:clamp(var(--e3),4vw,var(--e5))}
+.grande{position:sticky;top:120px;height:calc(100vh - 160px);display:flex;align-items:center;justify-content:center}
+.grande span{font-family:var(--serif);font-size:clamp(160px,24vw,340px);line-height:1;transition:opacity .3s}
+.grande span.change{opacity:0}
+.etapes{list-style:none}
+.etape{min-height:48vh;display:flex;flex-direction:column;justify-content:center;gap:var(--e3);border-top:1px solid var(--filet);padding:var(--e4) 0;scroll-margin-top:96px}
+.etape h3{font-size:var(--t-section);line-height:1.08}
+.etape h3 em{display:block;font-size:var(--t-bloc);color:var(--sarcelle)}
+.etape blockquote{padding-left:var(--e3);border-left:2px solid var(--vert);font-family:var(--italique);font-style:italic;font-size:var(--t-bloc);line-height:1.3;max-width:24em}
+.etape .mob{display:none}
+.bambou{width:100%;height:auto;max-height:480px}
+.tige{transform-origin:50% 97.5%;transition:transform 1.2s cubic-bezier(.2,1.6,.4,1)}
+.faq-titre{margin-bottom:var(--e4)}
+
+/* Power Week : la semaine, une lettre de FLUIDE par jour */
+.semaine{list-style:none;border-top:2px solid var(--nuit)}
+.semaine li{display:grid;grid-template-columns:120px minmax(0,1fr) 260px;gap:var(--e4);align-items:start;padding:var(--e4) 0;border-bottom:1px solid var(--filet)}
+.semaine .contour{font-family:var(--serif);font-size:var(--t-lettre);line-height:.85}
+.semaine h3{font-size:var(--t-section);line-height:1.08;margin-bottom:var(--e2)}
+.semaine h3 em{display:block;font-size:var(--t-bloc);color:var(--sarcelle)}
+.semaine .toi{font-family:var(--italique);font-style:italic;font-size:var(--t-bloc);line-height:1.3;color:var(--nuit);padding-top:var(--e1)}
+.autour{margin-top:var(--e4)}
+.it.grand{font-size:var(--t-bloc);line-height:1.35}
+.sarcelle .fiche,.sarcelle .fiche div{border-color:var(--filet-clair)}
+.sarcelle .fiche dt{color:var(--blanc);font-weight:500}
+
+/* Équipe IA : la roue */
+.roue svg{width:100%;height:auto;display:block}
+.rayon{stroke:var(--sarcelle);stroke-width:1.2;opacity:.45;transition:opacity .25s,stroke-width .25s}
+.rayon.on{stroke:var(--vert);opacity:1;stroke-width:3}
+.bout{fill:var(--blanc);stroke:var(--sarcelle);stroke-width:1.2;transition:fill .25s}
+.bout.on{fill:var(--vert);stroke:var(--nuit)}
+.toi-svg{font-family:var(--italique);font-style:italic;font-size:30px;fill:var(--nuit)}
+.legende{text-align:center;margin:var(--e2) auto 0}
+.roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:var(--e3);border-top:1px solid var(--filet)}
+.roles li{border-bottom:1px solid var(--filet)}
+.roles button{all:unset;box-sizing:border-box;width:100%;display:block;padding:var(--e1) 0;min-height:44px;font-size:var(--t-petit);cursor:default;transition:color .2s}
+.roles button:focus-visible{outline:2px solid var(--sarcelle);outline-offset:-2px}
+.roles button.on{color:var(--sarcelle);font-weight:400}
+.chiffres.un{grid-template-columns:minmax(0,1fr);max-width:720px}
+.chiffres.un div{display:grid;grid-template-columns:auto 1fr;gap:var(--e4);align-items:center}
+.chiffres.un span{max-width:none;margin:0}
+.phrase{margin-top:var(--e5);font-family:var(--italique);font-style:italic;font-size:var(--t-bloc);line-height:1.35;max-width:26em}
+.prix{font-size:var(--t-corps);color:var(--encre);border-top:2px solid var(--nuit);padding-top:var(--e3)}
+.prix b{font-family:var(--serif);font-weight:400;font-size:var(--t-titre);line-height:1;color:var(--nuit);margin-right:var(--e1)}
+.grande-citation{font-size:var(--t-section);line-height:1.15;max-width:22em}
+.auteur.clair{color:var(--blanc)}
+
+@media (max-width:860px){
+  .chemin{grid-template-columns:1fr}
+  .grande{display:none}
+  .etape{min-height:0}
+  .etape .mob{display:block;font-family:var(--serif);font-size:var(--t-lettre);line-height:.9}
+  .semaine li{grid-template-columns:72px minmax(0,1fr);gap:var(--e2) var(--e3)}
+  .semaine .toi{grid-column:2}
+  .roles{grid-template-columns:1fr}
+  .roue{max-width:400px;margin:0 auto;width:100%}
+  .chiffres.un div{grid-template-columns:1fr;gap:var(--e1)}
+  .bambou{max-height:300px}
+}
